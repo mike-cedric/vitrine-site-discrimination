@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indice d'équité Employeur</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+    :root {
+      --blue-600: #1d6aff;
+      --blue-500: #3a8bfd;
+      --blue-100: #e7f1ff;
+      --gray-900: #0f172a;
+      --gray-700: #334155;
+      --gray-400: #94a3b8;
+      --gray-100: #f4f7fb;
+      --surface: #ffffff;
+      --accent-good: #22c55e;
+      --accent-mid: #f5a524;
+      --accent-low: #f97316;
+      --radius: 14px;
+      --shadow: 0 22px 45px rgba(31, 41, 55, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', 'Segoe UI', sans-serif;
+      background: linear-gradient(140deg, #f8fbff 0%, #f3f7fd 40%, #f9fbff 100%);
+      color: var(--gray-900);
+    }
+    a { text-decoration: none; color: inherit; }
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid #e5e9f0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--blue-600);
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pill:hover { background: #e7ecf5; transform: translateY(-1px); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 32px 22px 90px; }
+
+    .hero {
+      margin: 32px 0 48px;
+      padding: 38px 36px;
+      border-radius: 24px;
+      background: linear-gradient(120deg, #f8fbff 0%, #f3f8ff 50%, #eef4ff 100%);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e3eaf5;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+    }
+    .hero p { margin: 0 0 18px; color: var(--gray-700); font-size: 16px; }
+    .hero-actions { display: flex; gap: 14px; align-items: center; }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--blue-600), var(--blue-500));
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(59, 130, 246, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 36px rgba(59, 130, 246, 0.3); }
+    .stat-box {
+      background: white;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #e3eaf5;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 14px;
+      align-items: center;
+    }
+    .stat-number { font-size: 28px; font-weight: 800; color: var(--gray-900); }
+    .stat-label { color: var(--gray-400); font-weight: 600; font-size: 13px; letter-spacing: 0.2px; text-transform: uppercase; }
+
+    section { margin-top: 50px; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+    .section-sub { margin: 0 0 22px; color: var(--gray-700); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid #e4e8f1;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 20px 42px rgba(15, 23, 42, 0.08); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge.good { background: rgba(34, 197, 94, 0.12); color: #15803d; }
+    .badge.mid { background: rgba(245, 165, 36, 0.15); color: #b45309; }
+    .badge.low { background: rgba(249, 115, 22, 0.15); color: #c2410c; }
+
+    .score { font-size: 36px; font-weight: 800; color: var(--gray-900); }
+    .score-label { color: var(--gray-400); font-weight: 700; letter-spacing: 0.2px; font-size: 12px; text-transform: uppercase; }
+
+    .indicators { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #f5f7fb;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--gray-700);
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--blue-500); }
+
+    .meter {
+      height: 10px;
+      width: 100%;
+      background: #edf1f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue-600), var(--blue-500)); }
+
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .ghost {
+      background: transparent;
+      border: 1px solid #d8deea;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--gray-900);
+      cursor: pointer;
+      transition: border 0.2s ease, color 0.2s ease;
+    }
+    .ghost:hover { border-color: var(--blue-500); color: var(--blue-600); }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .detail-card { padding: 18px; border-radius: var(--radius); border: 1px solid #e4e8f1; background: white; box-shadow: var(--shadow); }
+    .label { font-weight: 700; color: var(--gray-400); font-size: 13px; letter-spacing: 0.2px; text-transform: uppercase; }
+    .text-muted { color: var(--gray-700); }
+
+    .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .gauge {
+      background: #f7f9fd;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #e4e8f1;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .gauge-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      background: conic-gradient(var(--accent, var(--blue-500)) calc(var(--val, 0) * 1turn), #e9eef5 0deg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--gray-900);
+    }
+    .gauge-label { font-weight: 700; color: var(--gray-900); }
+    .gauge-sub { color: var(--gray-700); font-size: 14px; }
+
+    .list { padding-left: 18px; color: var(--gray-700); }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(29, 106, 255, 0.12);
+      color: var(--blue-600);
+      font-weight: 700;
+    }
+    .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    footer { margin-top: 60px; color: var(--gray-400); font-weight: 600; text-align: center; padding-bottom: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Indice d'équité Employeur</div>
+      <div class="nav-links">
+        <a class="pill" href="#accueil">Accueil</a>
+        <a class="pill" href="#classement">Classement</a>
+        <a class="pill" href="#methodo">Méthodologie</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div>
+        <div class="tagline">Plateforme d'équité</div>
+        <h1>Choisissez un employeur qui vous évalue équitablement.</h1>
+        <p>Découvrez les entreprises les plus inclusives grâce à une analyse multi-indicateurs.</p>
+        <div class="hero-actions">
+          <a href="#classement"><button class="btn-primary">Voir le classement</button></a>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="stat-score">92</div>
+        <div>
+          <div class="stat-label">Score moyen du top 10</div>
+          <div class="text-muted">Des entreprises qui placent l'équité au cœur du recrutement.</div>
+        </div>
+        <div class="stat-number" id="stat-indicateurs">5</div>
+        <div>
+          <div class="stat-label">Indicateurs suivis</div>
+          <div class="text-muted">Inclusivité, transparence, diversité et plus encore.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="classement">
+      <h2 class="section-title">Classement des entreprises</h2>
+      <p class="section-sub">Un aperçu clair des organisations qui se distinguent par leur équité de recrutement.</p>
+      <div class="cards" id="ranking"></div>
+    </section>
+
+    <section id="detail">
+      <h2 class="section-title">Détails d'une entreprise</h2>
+      <p class="section-sub">Un instantané des forces et axes d'amélioration.</p>
+      <div class="detail-grid">
+        <div class="detail-card">
+          <div class="card-header">
+            <div>
+              <div class="label">Entreprise</div>
+              <div class="score" id="detail-name">�</div>
+            </div>
+            <div>
+              <div class="score-label">Score global</div>
+              <div class="score" id="detail-score">�</div>
+            </div>
+          </div>
+          <div class="indicators" id="detail-tags"></div>
+          <p class="text-muted" id="detail-desc"></p>
+          <div class="gauges" id="detail-gauges"></div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Points forts</div>
+          <ul class="list" id="detail-strong"></ul>
+          <div class="label" style="margin-top:16px;">Points d'amélioration</div>
+          <ul class="list" id="detail-improve"></ul>
+          <a href="#classement"><button class="ghost" style="margin-top:14px; width:100%;">Retour au classement</button></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodo">
+      <h2 class="section-title">Méthodologie</h2>
+      <p class="section-sub">Un indice synthétique basé sur plusieurs dimensions d'équité observables chez les employeurs.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Approche</div>
+          <p class="text-muted">Combinaison d'indicateurs complémentaires pour refléter la qualité des pratiques de recrutement.</p>
+        </div>
+        <div class="card">
+          <div class="label">Mise à jour</div>
+          <p class="text-muted">Suivi continu des signaux d'inclusivité, de transparence et de diversité.</p>
+        </div>
+        <div class="card">
+          <div class="label">Lecture</div>
+          <p class="text-muted">Un score global clair et des badges pour interpréter rapidement le niveau d'équité.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Envie d'en savoir plus ou de faire figurer votre entreprise ?</p>
+      <div class="contact">
+        <div class="card">
+          <div class="label">Équipe</div>
+          <p class="text-muted">Nous accompagnons candidats, RH et organisations engagées.</p>
+        </div>
+        <div class="card">
+          <div class="label">Coordonnées</div>
+          <p class="text-muted">contact@indice-equite.fr</p>
+        </div>
+        <div class="card">
+          <div class="label">Réseaux</div>
+          <p class="text-muted">Suivez les actualités et mises à jour du classement.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Indice d'équité Employeur – Prototype UI
+  </footer>
+
+  <script>
+    const companies = [
+      {
+        name: 'NovaTech Systems',
+        score: 92,
+        description: 'Entreprise technologique plaçant la transparence et l\'inclusion au cœur de ses recrutements.',
+        badge: 'Très équitable',
+        indicators: {
+          'Indice d\'inclusivité': 0.92,
+          'Indice de transparence': 0.9,
+          'Indice de diversité': 0.94,
+          'Expérience candidat': 0.9,
+          'Engagement responsable': 0.88,
+        },
+        strengths: [
+          'Process de sélection documenté et clair',
+          'Équipes de recrutement représentatives',
+          'Suivi attentif de l\'expérience candidat',
+        ],
+        improve: [
+          'Accélérer le retour personnalisé aux candidats',
+          'Renforcer la pédagogie sur les parcours internes',
+        ],
+      },
+      {
+        name: 'Aurelia Conseil',
+        score: 86,
+        description: 'Cabinet de services avec une culture d\'équipe centrée sur la transparence et le feedback.',
+        badge: 'équitable',
+        indicators: {
+          'Indice d\'inclusivité': 0.84,
+          'Indice de transparence': 0.88,
+          'Indice de diversité': 0.82,
+          'Expérience candidat': 0.85,
+          'Engagement responsable': 0.8,
+        },
+        strengths: [
+          'Retour systématique aux candidats',
+          'Formation continue des recruteurs sur les biais',
+          'Communication claire des étapes',
+        ],
+        improve: [
+          'Diversifier les panels d\'entretien',
+          'Partager plus de données sur la mobilité interne',
+        ],
+      },
+      {
+        name: 'Helio Labs',
+        score: 78,
+        description: 'Scale-up en croissance travaillant à structurer ses pratiques d\'équité.',
+        badge: 'à améliorer',
+        indicators: {
+          'Indice d\'inclusivité': 0.76,
+          'Indice de transparence': 0.72,
+          'Indice de diversité': 0.8,
+          'Expérience candidat': 0.75,
+          'Engagement responsable': 0.7,
+        },
+        strengths: [
+          'Indicateurs suivis par l\'équipe People',
+          'Volonté d\'ouvrir des canaux de feedback',
+          'Premiers engagements publics sur l\'équité',
+        ],
+        improve: [
+          'Clarifier les critères de décision',
+          'Accélérer les retours après entretien',
+        ],
+      },
+    ];
+
+    const rankingContainer = document.getElementById('ranking');
+    const detailName = document.getElementById('detail-name');
+    const detailScore = document.getElementById('detail-score');
+    const detailTags = document.getElementById('detail-tags');
+    const detailDesc = document.getElementById('detail-desc');
+    const detailGauges = document.getElementById('detail-gauges');
+    const detailStrong = document.getElementById('detail-strong');
+    const detailImprove = document.getElementById('detail-improve');
+
+    const badgeClass = (score) => {
+      if (score >= 88) return { label: 'Très équitable', tone: 'good' };
+      if (score >= 80) return { label: 'équitable', tone: 'mid' };
+      return { label: 'à améliorer', tone: 'low' };
+    };
+
+    function renderRanking() {
+      rankingContainer.innerHTML = '';
+      companies.forEach((company, index) => {
+        const badgeInfo = badgeClass(company.score);
+        const card = document.createElement('div');
+        card.className = 'card';
+        const indicatorEntries = Object.entries(company.indicators).slice(0, 3);
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <div class="label">${company.name}</div>
+              <div class="score-label">Score global</div>
+            </div>
+            <div class="badge ${badgeInfo.tone}">${badgeInfo.label}</div>
+          </div>
+          <div class="score">${company.score}/100</div>
+          <div class="indicators">
+            ${indicatorEntries.map(([key, val]) => `
+              <span class="chip"><span class="dot"></span>${key}: ${(val * 100).toFixed(0)}%</span>
+            `).join('')}
+          </div>
+          <div class="meter"><div class="meter-fill" style="width:${company.score}%"></div></div>
+          <div class="card-footer">
+            <div class="score-label">Indice multi-dimensionnel</div>
+            <button class="ghost" data-index="${index}">Voir détails</button>
+          </div>
+        `;
+        rankingContainer.appendChild(card);
+      });
+
+      document.querySelectorAll('[data-index]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
+          updateDetail(idx);
+          document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function updateDetail(index) {
+      const company = companies[index];
+      const badgeInfo = badgeClass(company.score);
+      detailName.textContent = company.name;
+      detailScore.textContent = `${company.score}/100`;
+      detailTags.innerHTML = `<span class="badge ${badgeInfo.tone}">${badgeInfo.label}</span>`;
+      detailDesc.textContent = company.description;
+
+      detailGauges.innerHTML = '';
+      Object.entries(company.indicators).forEach(([key, value]) => {
+        const gauge = document.createElement('div');
+        gauge.className = 'gauge';
+        gauge.innerHTML = `
+          <div class="gauge-circle" style="--val:${value}; --accent:${value > 0.85 ? 'var(--accent-good)' : value > 0.75 ? 'var(--accent-mid)' : 'var(--accent-low)'}">${(value * 100).toFixed(0)}%</div>
+          <div>
+            <div class="gauge-label">${key}</div>
+            <div class="gauge-sub">Indicateur dédié</div>
+          </div>
+        `;
+        detailGauges.appendChild(gauge);
+      });
+
+      detailStrong.innerHTML = '';
+      company.strengths.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        detailStrong.appendChild(li);
+      });
+
+      detailImprove.innerHTML = '';
+      company.improve.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        detailImprove.appendChild(li);
+      });
+    }
+
+    renderRanking();
+    updateDetail(0);
+  </script>
+</body>
+</html>
